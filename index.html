@@ -156,8 +156,8 @@ const P=[
 ['Digital business card','Share one link instead of a paper card. People tap to call, WhatsApp, email or find your address.','For owners, professionals and sales teams. Many designs to choose from.','#7d9080',
  r(62,42,212,136,'rgba(0,0,0,.2)',8)+r(54,34,212,136,'#fff',8)+r(54,34,12,136,'#e8710a')+t(82,68,'Your name','#2b211b',22,'start',700)+t(82,88,'Your business','#66524b')+['Call','WhatsApp','Location'].map((s,i)=>`<circle cx="89" cy="${107+i*21}" r="7" fill="${['#e8710a','#7d9080','#ff8f2b'][i]}"/>`+t(104,112+i*21,s)).join('')]];
 
-const T={"Customer loyalty card":"demo-loyalty","POS billing":"demo-pos","Catalogue and order book":"demo-cat","QR menu for restaurants":"demo-menu","Google review app":"demo-review","Digital business card":"demo-card"};
-const card=([n,d,w,c,s],bg)=>`<article><svg viewBox="0 0 320 218" aria-hidden="true">${bg?r(0,0,320,218,bg):''}${s}</svg><h3>${n}</h3><p>${d}</p><small>${w}</small>${T[n]?`<a class="btn try" href="#${T[n]}">Try demo</a>`:""}</article>`;
+const T={"Customer loyalty card":"https://loyalty-platform-kappa-seven.vercel.app/s/techingen-solutions-pvt-ltd-aqgx","POS billing":"demo-pos","Catalogue and order book":"demo-cat","QR menu for restaurants":"demo-menu","Google review app":"demo-review","Digital business card":"demo-card"};
+const card=([n,d,w,c,s],bg)=>`<article><svg viewBox="0 0 320 218" aria-hidden="true">${bg?r(0,0,320,218,bg):''}${s}</svg><h3>${n}</h3><p>${d}</p><small>${w}</small>${T[n]?`<a class="btn try" href="${T[n].startsWith("http")?"":"#"}${T[n]}">Try demo</a>`:""}</article>`;
 document.getElementById('three').innerHTML=P.slice(0,3).map(p=>card(p)).join('');
 document.getElementById('more').innerHTML=P.slice(3).map((p,i)=>card(p,['#f3c3a3','#edf1f3','#f6e3d6'][i])).join('');
 for(const g of document.querySelectorAll('.leaf,.reed')){const x=+g.dataset.x,y=+g.dataset.y,L=g.classList.contains('leaf');let h='';
